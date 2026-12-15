@@ -1,0 +1,11 @@
+# Büyük / yeniden üretilebilir dosyalar — repoya girmez
+wordlists/rockyou.txt
+data/
+__pycache__/
+*.pyc
+
+# Ara ve hassas çıktılar (kırılan parolalar) repoya girmez;
+# özet CSV/JSON ve grafikler girer.
+results/*.pot
+results/cracked_*.txt
+results/combined_dict.txt

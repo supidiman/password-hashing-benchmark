@@ -1,0 +1,2 @@
+hashcat v8.1.0
+NVIDIA GeForce RTX 5050 Laptop GPU
