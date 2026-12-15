@@ -1,10 +1,10 @@
-# Hash Lab - Sonuc ozeti
+# Hash Lab - Results summary
 
-Cihaz: hashcat v8.1.0 | NVIDIA GeForce RTX 5050 Laptop GPU
+Device: hashcat v8.1.0 | NVIDIA GeForce RTX 5050 Laptop GPU
 
-## Deney 1 - Hiz
+## Experiment 1 - Throughput
 
-| Algoritma | Grup | hashcat -b (H/s) | Bizim dosya (H/s) |
+| Algorithm | Group | hashcat -b (H/s) | Our file (H/s) |
 |---|---|---:|---:|
 | NTLM (Windows) | fast | 52,707,542,579 | 11,695,306,448 |
 | MD5 | fast | 26,505,258,342 | 9,736,768,231 |
@@ -17,56 +17,56 @@ Cihaz: hashcat v8.1.0 | NVIDIA GeForce RTX 5050 Laptop GPU
 | bcrypt (cost 10) | slow | 32,981 | 1,062 |
 | Argon2id (64 MiB, t=3) | slow | 488 | 489 |
 
-## Deney 2 - Kirma
+## Experiment 2 - Cracking
 
-| Algoritma | Toplam | yaygin | kelime+sayi | kisa_rastgele | orta_rastgele | guclu |
+| Algorithm | Total | yaygin | kelime+sayi | kisa_rastgele | orta_rastgele | guclu |
 |---|---:|---:|---:|---:|---:|---:|
-| MD5 | %74 | %100 | %98 | %100 | %0 | %0 |
-| SHA-1 | %74 | %100 | %98 | %100 | %0 | %0 |
-| NTLM (Windows) | %74 | %100 | %98 | %100 | %0 | %0 |
-| SHA-256 | %74 | %100 | %98 | %100 | %0 | %0 |
-| SHA-512 | %74 | %100 | %98 | %100 | %0 | %0 |
-| SHA-256 + salt | %74 | %100 | %96 | %100 | %0 | %0 |
-| PBKDF2-SHA256 (10k it.) | %32 | %87 | %4 | %0 | %0 | %0 |
-| bcrypt (cost 10) | %9 | %26 | %0 | %0 | %0 | %0 |
-| scrypt (N=2^14) | %35 | %100 | %0 | %0 | %0 | %0 |
-| Argon2id (64 MiB, t=3) | %26 | %73 | %0 | %0 | %0 | %0 |
+| MD5 | 74% | 100% | 98% | 100% | 0% | 0% |
+| SHA-1 | 74% | 100% | 98% | 100% | 0% | 0% |
+| NTLM (Windows) | 74% | 100% | 98% | 100% | 0% | 0% |
+| SHA-256 | 74% | 100% | 98% | 100% | 0% | 0% |
+| SHA-512 | 74% | 100% | 98% | 100% | 0% | 0% |
+| SHA-256 + salt | 74% | 100% | 96% | 100% | 0% | 0% |
+| PBKDF2-SHA256 (10k it.) | 32% | 87% | 4% | 0% | 0% | 0% |
+| bcrypt (cost 10) | 9% | 26% | 0% | 0% | 0% | 0% |
+| scrypt (N=2^14) | 35% | 100% | 0% | 0% | 0% | 0% |
+| Argon2id (64 MiB, t=3) | 26% | 73% | 0% | 0% | 0% | 0% |
 
-## Deney 3 - Tum uzayi tarama suresi
+## Experiment 3 - Time to exhaust the keyspace
 
 ### MD5
 
-| Karakter seti | 6 kar. | 8 kar. | 10 kar. | 12 kar. | 14 kar. |
+| Charset | 6 ch | 8 ch | 10 ch | 12 ch | 14 ch |
 |---|---|---|---|---|---|
-| rakam (10) | < 1 sn | < 1 sn | 1 sn | 2 dk | 3 saat |
-| küçük harf (26) | < 1 sn | 21 sn | 4 saat | 113 gün | 210 yıl |
-| küçük+rakam (36) | < 1 sn | 5 dk | 4 gün | 15 yıl | 20 bin yıl |
-| harf+rakam (62) | 6 sn | 6 saat | 3 yıl | 11 bin yıl | 40 milyon yıl |
-| tüm klavye (95) | 1 dk | 8 gün | 195 yıl | 2 milyon yıl | > evrenin yaşı |
+| digits (10) | < 1 s | < 1 s | 1 s | 2 min | 3 h |
+| lower (26) | < 1 s | 21 s | 4 h | 113 days | 210 yr |
+| lower+dig (36) | < 1 s | 5 min | 4 days | 15 yr | 20 k yr |
+| alnum (62) | 6 s | 6 h | 3 yr | 11 k yr | 40 million yr |
+| all ASCII (95) | 1 min | 8 days | 195 yr | 2 million yr | > age of universe |
 
 ### bcrypt (cost 10)
 
-| Karakter seti | 6 kar. | 8 kar. | 10 kar. | 12 kar. | 14 kar. |
+| Charset | 6 ch | 8 ch | 10 ch | 12 ch | 14 ch |
 |---|---|---|---|---|---|
-| rakam (10) | 16 dk | 1 gün | 109 gün | 30 yıl | 3 bin yıl |
-| küçük harf (26) | 3 gün | 6 yıl | 4 bin yıl | 3 milyon yıl | 2 milyar yıl |
-| küçük+rakam (36) | 24 gün | 84 yıl | 109 bin yıl | 141 milyon yıl | > evrenin yaşı |
-| harf+rakam (62) | 2 yıl | 7 bin yıl | 25 milyon yıl | > evrenin yaşı | > evrenin yaşı |
-| tüm klavye (95) | 22 yıl | 198 bin yıl | 2 milyar yıl | > evrenin yaşı | > evrenin yaşı |
+| digits (10) | 16 min | 1 days | 109 days | 30 yr | 3 k yr |
+| lower (26) | 3 days | 6 yr | 4 k yr | 3 million yr | 2 billion yr |
+| lower+dig (36) | 24 days | 84 yr | 109 k yr | 141 million yr | > age of universe |
+| alnum (62) | 2 yr | 7 k yr | 25 million yr | > age of universe | > age of universe |
+| all ASCII (95) | 22 yr | 198 k yr | 2 billion yr | > age of universe | > age of universe |
 
 ### Argon2id (64 MiB, t=3)
 
-| Karakter seti | 6 kar. | 8 kar. | 10 kar. | 12 kar. | 14 kar. |
+| Charset | 6 ch | 8 ch | 10 ch | 12 ch | 14 ch |
 |---|---|---|---|---|---|
-| rakam (10) | 34 dk | 2 gün | 237 gün | 65 yıl | 6 bin yıl |
-| küçük harf (26) | 7 gün | 14 yıl | 9 bin yıl | 6 milyon yıl | 4 milyar yıl |
-| küçük+rakam (36) | 52 gün | 183 yıl | 237 bin yıl | 307 milyon yıl | > evrenin yaşı |
-| harf+rakam (62) | 4 yıl | 14 bin yıl | 54 milyon yıl | > evrenin yaşı | > evrenin yaşı |
-| tüm klavye (95) | 48 yıl | 430 bin yıl | 4 milyar yıl | > evrenin yaşı | > evrenin yaşı |
+| digits (10) | 34 min | 2 days | 237 days | 65 yr | 6 k yr |
+| lower (26) | 7 days | 14 yr | 9 k yr | 6 million yr | 4 billion yr |
+| lower+dig (36) | 52 days | 183 yr | 237 k yr | 307 million yr | > age of universe |
+| alnum (62) | 4 yr | 14 k yr | 54 million yr | > age of universe | > age of universe |
+| all ASCII (95) | 48 yr | 430 k yr | 4 billion yr | > age of universe | > age of universe |
 
-## Deney 4 - bcrypt cost
+## Experiment 4 - bcrypt cost
 
-| cost | deneme/sn |
+| cost | cand/s |
 |---:|---:|
 | 5 | 8,245.2 |
 | 6 | 4,192.5 |
@@ -77,6 +77,6 @@ Cihaz: hashcat v8.1.0 | NVIDIA GeForce RTX 5050 Laptop GPU
 | 11 | 132.8 |
 | 12 | 66.5 |
 
-## Deney 5 - Tuz
+## Experiment 5 - Salt
 
-- 200 kullanici, tuzsuz SHA-256'da 192 farkli hash; 14 kullanici ayni hash'i baskalariyla paylasiyor.
+- 200 users, 192 distinct SHA-256 hashes when unsalted; 14 users share a hash with someone else.
